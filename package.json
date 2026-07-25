@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "echo Static site is served from website/"
+  }
+}

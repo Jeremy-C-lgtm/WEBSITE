@@ -1,0 +1,29 @@
+backend_api/
+api/
+requirements-api.txt
+*.py
+*.pt
+*.pth
+*.mp4
+*.mov
+*.avi
+*.mkv
+configs/
+data/
+dataset quarantine/
+evaluation/
+final candidates/
+inference/
+logs/
+models/
+tools/
+training/
+training data/
+training data good excluding most_mistaken_40_20260724/
+checkpoints/
+.generated_datasets/
+.torch-cache/
+.venv/
+.venv-rocm/
+.venv-wsl-rocm/
+venv/
