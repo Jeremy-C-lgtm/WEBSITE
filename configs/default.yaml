@@ -1,0 +1,81 @@
+# Sabre Fencing Referee System - Default Configuration
+
+model:
+  backbone: "resnet18"              # resnet18: stable on MPS, no SE blocks
+  pretrained: true                  # Use ImageNet pretrained weights
+  freeze_backbone_epochs: 2         # Fine-tune earlier now that left/right pooling preserves spatial signal
+  temporal_dim: 128                 # Transformer hidden dimension
+  temporal_heads: 4                 # Transformer attention heads
+  temporal_layers: 2                # Transformer encoder layers
+  dropout: 0.3                      # Dropout rate in classifier head
+  attention_dropout: 0.1            # Attention dropout in transformer
+  frame_chunk_size: 32              # Encode frame batches in chunks to control memory
+  spatial_pooling: "left_center_right"  # Preserve center-region spatial evidence
+  temporal_aggregator: "transformer"    # transformer | mean_pool | attention_pool
+  use_feature_deltas: false             # Optional embedding-level motion deltas
+  num_classes: 2                    # [person_a, person_b]
+
+data:
+  num_frames: 20                    # Fixed unequal partition sampler: 2 early / 17 middle / 1 late
+  sampling_scheme: "unequal_partition_v1"
+  early_fraction: 0.37
+  early_bins: 2
+  middle_fraction: 0.57
+  middle_bins: 17
+  late_fraction: 0.06
+  late_bins: 1
+  frame_height: 520
+  frame_width: 520
+  train_split: 0.75
+  val_split: 0.15
+  test_split: 0.10
+  random_horizontal_flip: false           # Raw random flips stay disabled; use label-swapped flips below.
+  horizontal_flip_label_swap: true          # Randomly mirror training clips and swap labels.
+  horizontal_flip_label_swap_prob: 0.10     # Keep train length fixed; expect about 10% flipped per epoch.
+  color_jitter:
+    brightness: 0.3
+    contrast: 0.3
+    saturation: 0.2
+    hue: 0.1
+  random_rotation_degrees: 10
+  gaussian_blur_prob: 0.15              # Minor blur regularization.
+  jpeg_compression_prob: 0.10
+  jpeg_quality: [90, 100]
+  random_erasing_prob: 0.2
+
+training:
+  epochs: 12
+  batch_size: 1                     # Conservative default; increase if GPU memory allows
+  num_workers: 0                    # 0 avoids multiprocessing issues on macOS
+  learning_rate: 1.0e-4
+  backbone_lr_multiplier: 0.1       # Lower LR for pretrained backbone layers
+  weight_decay: 1.0e-4
+  label_smoothing: 0.1              # Label smoothing for cross-entropy
+  use_weighted_sampler: false       # Current 49/41 split is close enough to shuffle normally
+  use_class_weights: true           # Use loss weights without replacement sampling
+  mixed_precision: true             # Use torch AMP for faster training
+  gradient_clip_norm: 1.0
+  scheduler: "cosine"               # cosine | step | plateau
+  warmup_epochs: 2
+  early_stopping_patience: 10       # Stop if val loss does not improve for N epochs
+  early_stopping_min_delta: 1.0e-4
+
+evaluation:
+  eval_every_n_epochs: 1            # Run full evaluation this often
+  save_best_metric: "val_f1_macro"  # Metric to track for best checkpoint
+  log_confusion_matrix: true
+  log_per_class_metrics: true
+
+inference:
+  confidence_threshold: 0.5         # Below this -> flag for review
+  temperature: 1.0                  # Softmax calibration; >1 lowers overconfidence
+  device: "auto"                    # auto | cpu | cuda | mps
+
+paths:
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+
+class_names:
+  - "person_a"
+  - "person_b"
+

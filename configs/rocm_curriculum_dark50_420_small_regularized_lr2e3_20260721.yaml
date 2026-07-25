@@ -1,0 +1,93 @@
+# Smaller regularized darkened model for generalization testing.
+
+model:
+  backbone: "resnet18"
+  pretrained: true
+  freeze_backbone_epochs: 8
+  temporal_dim: 64
+  temporal_heads: 2
+  temporal_layers: 1
+  dropout: 0.20
+  attention_dropout: 0.1
+  frame_chunk_size: 32
+  spatial_pooling: "left_center_right"
+  temporal_aggregator: "transformer"
+  use_feature_deltas: false
+  num_classes: 2
+
+data:
+  preprocessing:
+    enabled: true
+    kind: "darken_background_clip_union"
+    cache_dir: ".generated_datasets"
+    background_factor: 0.50
+    detection_stride: 15
+    batch_size: 16
+    score_threshold: 0.45
+    fallback_score_threshold: 0.15
+    padding_fraction: 0.28
+    feather_radius: 8.0
+  num_frames: 20
+  sampling_scheme: "unequal_partition_v1"
+  early_fraction: 0.37
+  early_bins: 2
+  middle_fraction: 0.57
+  middle_bins: 17
+  late_fraction: 0.06
+  late_bins: 1
+  frame_height: 420
+  frame_width: 420
+  train_split: 0.80
+  val_split: 0.10
+  test_split: 0.10
+  random_horizontal_flip: false
+  horizontal_flip_label_swap: false
+  horizontal_flip_label_swap_prob: 0.0
+  color_jitter:
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.1
+    hue: 0.05
+  random_rotation_degrees: 5
+  gaussian_blur_prob: 0.10
+  jpeg_compression_prob: 0.10
+  jpeg_quality: [90, 100]
+  random_erasing_prob: 0.0
+
+training:
+  epochs: 22
+  batch_size: 2
+  num_workers: 0
+  optimizer: "adamw"
+  learning_rate: 0.002
+  backbone_lr_multiplier: 0.1
+  weight_decay: 3.0e-4
+  label_smoothing: 0.1
+  use_weighted_sampler: false
+  use_class_weights: true
+  use_balanced_batches: true
+  mixed_precision: true
+  gradient_clip_norm: 1.0
+  scheduler: "cosine"
+  warmup_epochs: 2
+  early_stopping_patience: 30
+  early_stopping_min_delta: 1.0e-4
+
+evaluation:
+  eval_every_n_epochs: 1
+  save_best_metric: "val_f1_macro"
+  log_confusion_matrix: true
+  log_per_class_metrics: true
+
+inference:
+  confidence_threshold: 0.5
+  temperature: 1.0
+  device: "auto"
+
+paths:
+  checkpoint_dir: "checkpoints/rocm_curriculum_dark50_420_small_regularized_lr2e3_20260721"
+  log_dir: "logs/rocm_curriculum_dark50_420_small_regularized_lr2e3_20260721"
+
+class_names:
+  - "person_a"
+  - "person_b"

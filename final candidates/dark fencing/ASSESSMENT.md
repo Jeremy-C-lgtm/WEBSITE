@@ -1,0 +1,5 @@
+# Dark Fencing Assessment
+
+Dark Fencing is the best checkpoint from the 50%-background-brightness Strategy A curriculum run. It uses a ResNet-18 spatial backbone, left/center/right spatial pooling, and a two-layer temporal transformer over 20 deterministically sampled frames. Training first used a stratified 20% subset, then continued on the disjoint remaining 60% training subset. The saved checkpoint is stage 2 epoch 18, where training accuracy was 86.9%, validation accuracy was 85.3%, and validation macro F1 was 0.850.
+
+Generalization remains the principal limitation. On the frozen 38-clip test set, the model achieved 47.4% accuracy and 0.474 macro F1, despite balanced predictions of 18 Person A and 20 Person B. On the separately supplied test12 videos, it achieved 9/12 correct (75.0%) when L was interpreted as Person A and R as Person B. The model is therefore a useful final candidate for comparison and further testing, but it should not be treated as production-ready because it is frequently highly confident on incorrect out-of-domain examples.

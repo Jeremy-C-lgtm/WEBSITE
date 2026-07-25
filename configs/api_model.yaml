@@ -1,0 +1,19 @@
+# Active model for API inference.
+#
+# This file points the API/deployment layer at the current preferred checkpoint.
+# The checkpoint itself is intentionally not committed to git; keep it as a
+# deployment artifact or upload it through Git LFS/GitHub Releases.
+
+model_name: "dropout20_20_60_best70test"
+checkpoint_path: "checkpoints/rocm_curriculum_20_then_60_dark50_dropout20_20_60_lr2e3_rerun_20260717/stage2/best.pt"
+preprocessing: "dark50"
+sampler: "normal"
+frame_size: 420
+num_frames: 20
+classes:
+  - "person_a"
+  - "person_b"
+notes:
+  - "Selected for API use on 2026-07-25."
+  - "Full test12+13 accuracy measured at 13/26 = 50.00%."
+  - "Canonical held-out test accuracy previously measured at 70.00%."

@@ -1,0 +1,39 @@
+.generated_datasets/
+archived_training_data_variants/
+archived_launch_scripts/
+checkpoints/
+logs/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.venv-rocm/
+.venv-wsl-rocm/
+venv/
+dist/
+.torch-cache/
+*.pt
+*.pth
+*.mp4
+*.mov
+*.avi
+*.mkv
+training data/
+training data good excluding most_mistaken_40_20260724/
+test12/
+test12 inference/
+test 13/
+test13 inference/
+combined test12 test13 inference/
+dataset quarantine/
+problem_clips/
+quarantined_new_screen_clips/
+restore_backups/
+recovery_quarantine/
+recovery_manifests/
+screen_recording_samples/
+screen_recording_2_samples/
+screen_recording_score_clips/
+screen_recording_score_clips_trimmed/
+screen_recording_2_score_clips/
+screen_recording_2_score_clips_backup_before_manual_edits/
