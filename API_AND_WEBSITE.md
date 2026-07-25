@@ -2,12 +2,14 @@
 
 The active API model is configured in `configs/api_model.yaml`.
 
-The checkpoint file is not committed to git. For local API inference, keep this
-file in place:
+The deployment checkpoint is the stripped CPU inference file:
 
 ```text
-checkpoints/hard_train_only_4models_dark50_20260724_balanced_batches_dropout20_lr2e3/stage2/best.pt
+model/balanced_hard_inference_cpu.pt
 ```
+
+This is the balanced-hard model selected for the API. It is about 45 MB and does
+not include optimizer/training state.
 
 ## Run The API
 
@@ -45,6 +47,7 @@ Start the API first, then upload a clip from the website.
 
 ## Vercel
 
-Vercel is configured to deploy only the static `website/` folder. The Python
-model API is intentionally excluded from Vercel because PyTorch video inference
-is too large for Vercel serverless function limits.
+Vercel is configured to deploy only the static `website/` folder. The Python API
+and model are kept in this GitHub repo, but intentionally excluded from the
+Vercel bundle because PyTorch video inference is too large for Vercel serverless
+function limits.

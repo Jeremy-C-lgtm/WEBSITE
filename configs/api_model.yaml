@@ -1,11 +1,11 @@
 # Active model for API inference.
 #
 # This file points the API/deployment layer at the current preferred checkpoint.
-# The checkpoint itself is intentionally not committed to git; keep it as a
-# deployment artifact or upload it through Git LFS/GitHub Releases.
+# The checkpoint is a stripped CPU inference artifact, not the full training
+# checkpoint with optimizer state.
 
 model_name: "balanced_batches_dropout20_lr2e3"
-checkpoint_path: "checkpoints/hard_train_only_4models_dark50_20260724_balanced_batches_dropout20_lr2e3/stage2/best.pt"
+checkpoint_path: "model/balanced_hard_inference_cpu.pt"
 preprocessing: "dark50"
 sampler: "normal"
 frame_size: 420
@@ -15,6 +15,7 @@ classes:
   - "person_b"
 notes:
   - "Selected for API use on 2026-07-25."
+  - "Deployment checkpoint size: about 45 MB."
   - "Hard 40 clips were included in training only, excluded from validation/test."
   - "Validation accuracy measured at 28/35 = 80.00%."
   - "Canonical held-out test accuracy measured at 24/33 = 72.73%."
