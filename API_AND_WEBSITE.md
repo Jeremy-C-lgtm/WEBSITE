@@ -14,7 +14,7 @@ not include optimizer/training state.
 ## Run The API
 
 ```bash
-pip install -r requirements-api.txt
+pip install -r backend_api/requirements.txt
 uvicorn backend_api.app:app --host 127.0.0.1 --port 8000
 ```
 
